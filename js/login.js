@@ -93,13 +93,27 @@
                     const notificacao = document.createElement("div");
 
                     notificacao.className = `notificacao ${tipo}`;
-                    notificacao.textContent = mensagem;
+
+                    const icone = document.createElement("i");
+                    icone.className = tipo === "sucesso"
+                        ? "fa-solid fa-circle-check"
+                        : "fa-solid fa-circle-exclamation";
+
+                    const texto = document.createElement("span");
+                    texto.textContent = mensagem;
+
+                    notificacao.appendChild(icone);
+                    notificacao.appendChild(texto);
 
                     document.body.appendChild(notificacao);
 
                     setTimeout(() => {
-                        notificacao.remove();
-                    }, 3000);
+                        notificacao.classList.add("saindo");
+
+                        setTimeout(() => {
+                            notificacao.remove();
+                        }, 300);
+                    }, 2700);
                 }
             } catch (erro) {
                 console.error("Erro no login:", erro);

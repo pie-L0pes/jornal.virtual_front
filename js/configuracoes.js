@@ -1,6 +1,11 @@
 const itemAdministracao = document.getElementById("itemAdministracao");
 const token = localStorage.getItem("token") || sessionStorage.getItem("token");
 
+const modalSair = document.getElementById("modalSair");
+const sairConta = document.getElementById("sairConta");
+const cancelarSair = document.getElementById("cancelarSair");
+const confirmarSair = document.getElementById("confirmarSair");
+
 function verificarAdministrador() {
     if (!itemAdministracao || !token) {
         itemAdministracao?.remove();
@@ -20,15 +25,25 @@ function verificarAdministrador() {
 }
 
 document.addEventListener("DOMContentLoaded", verificarAdministrador);
-document.getElementById("sairConta").addEventListener("click", function (event) {
+
+sairConta?.addEventListener("click", function (event) {
     event.preventDefault();
+    modalSair?.classList.add("ativo");
+});
 
-    const confirmar = confirm("Tem certeza de que deseja sair da sua conta?");
+cancelarSair?.addEventListener("click", function () {
+    modalSair?.classList.remove("ativo");
+});
 
-    if (confirmar) {
-        localStorage.removeItem("token");
-        sessionStorage.removeItem("token");
+confirmarSair?.addEventListener("click", function () {
+    localStorage.removeItem("token");
+    sessionStorage.removeItem("token");
 
-        window.location.href = "/index.html";
+    window.location.href = "/index.html";
+});
+
+modalSair?.addEventListener("click", function (event) {
+    if (event.target === modalSair) {
+        modalSair.classList.remove("ativo");
     }
 });
