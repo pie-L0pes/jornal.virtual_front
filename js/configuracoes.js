@@ -26,5 +26,5 @@ document.getElementById("sairConta").addEventListener("click", function (event) 
     localStorage.removeItem("token");
     sessionStorage.removeItem("token");
 
-    window.location.href = "/html/login.html";
+    window.location.href = "/index.html";
 });
