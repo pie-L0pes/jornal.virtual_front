@@ -89,6 +89,18 @@
                 setTimeout(() => {
                     window.location.href = "/html/inicio.html";
                 }, 1500);
+                function mostrarMensagem(mensagem, tipo) {
+                    const notificacao = document.createElement("div");
+
+                    notificacao.className = `notificacao ${tipo}`;
+                    notificacao.textContent = mensagem;
+
+                    document.body.appendChild(notificacao);
+
+                    setTimeout(() => {
+                        notificacao.remove();
+                    }, 3000);
+                }
             } catch (erro) {
                 console.error("Erro no login:", erro);
 
@@ -107,15 +119,3 @@
     }
 })();
 
-function mostrarMensagem(mensagem, tipo) {
-    const notificacao = document.createElement("div");
-
-    notificacao.className = `notificacao ${tipo}`;
-    notificacao.textContent = mensagem;
-
-    document.body.appendChild(notificacao);
-
-    setTimeout(() => {
-        notificacao.remove();
-    }, 3000);
-}
