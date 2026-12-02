@@ -23,8 +23,12 @@ document.addEventListener("DOMContentLoaded", verificarAdministrador);
 document.getElementById("sairConta").addEventListener("click", function (event) {
     event.preventDefault();
 
-    localStorage.removeItem("token");
-    sessionStorage.removeItem("token");
+    const confirmar = confirm("Tem certeza de que deseja sair da sua conta?");
 
-    window.location.href = "/index.html";
+    if (confirmar) {
+        localStorage.removeItem("token");
+        sessionStorage.removeItem("token");
+
+        window.location.href = "/index.html";
+    }
 });

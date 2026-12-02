@@ -84,12 +84,11 @@
                     sessionStorage.setItem("token", dados.token);
                 }
 
-                alert(
-                    dados.mensagem ||
-                    "Login realizado com sucesso!"
-                );
+                mostrarMensagem("Login realizado com sucesso!", "sucesso");
 
-                window.location.href = "/html/inicio.html";
+                setTimeout(() => {
+                    window.location.href = "/html/inicio.html";
+                }, 1500);
             } catch (erro) {
                 console.error("Erro no login:", erro);
 
