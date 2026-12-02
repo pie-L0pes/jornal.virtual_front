@@ -274,3 +274,31 @@ h1 {
         font-size: 30px;
     }
 }
+
+.notificacao {
+    position: fixed;
+    top: 20px;
+    right: 20px;
+    padding: 15px 25px;
+    border-radius: 8px;
+    color: white;
+    font-size: 14px;
+    z-index: 9999;
+    animation: aparecer 0.3s ease;
+}
+
+.notificacao.sucesso {
+    background-color: #a8e1b6;
+}
+
+@keyframes aparecer {
+    from {
+        opacity: 0;
+        transform: translateY(-10px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
