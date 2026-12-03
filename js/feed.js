@@ -66,8 +66,10 @@ async function apiFeed(url, options = {}) {
             ...options,
             headers
         });
-    } catch {
-        throw new Error("Não foi possível conectar ao servidor.");
+    } catch (erro) {
+        throw new Error(
+            erro.message || "Não foi possível conectar ao servidor."
+        );
     }
 
     const dados = await resposta.json().catch(() => ({}));
@@ -885,6 +887,15 @@ async function criarPublicacao() {
     const textoValor = texto.value.trim();
     const arquivo = inputArquivo?.files?.[0];
 
+    const tamanhoMaximo = 4 * 1024 * 1024;
+
+    if (arquivo && arquivo.size > tamanhoMaximo) {
+        alert("O arquivo é muito grande. Selecione um arquivo de até 4 MB.");
+        inputArquivo.value = "";
+        previewAnexo.innerHTML = "";
+        return;
+    }
+
     if (!textoValor && !arquivo) {
         alert("Digite algo ou selecione um arquivo antes de publicar.");
         return;
@@ -924,7 +935,7 @@ async function criarPublicacao() {
 
         if (!publicacaoId) {
             throw new Error(
-                "Não foi possível identificar a publicação criada."
+                `A publicação foi criada, mas o arquivo não foi enviado. ${erro.message}`
             );
         }
 
