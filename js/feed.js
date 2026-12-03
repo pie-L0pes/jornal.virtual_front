@@ -889,10 +889,18 @@ async function criarPublicacao() {
         return;
     }
 
-    if (arquivo && !arquivo.type.startsWith("image/")) {
-        alert("Selecione uma imagem válida.");
-        return;
-    }
+    const extensao = arquivo?.name.split(".").pop().toLowerCase();
+
+const formatosPermitidos = [
+    "mp4", "webm", "ogg", "mov", "m4v", "avi",
+    "jpg", "jpeg", "png", "gif", "webp", "avif",
+    "pdf", "doc", "docx"
+];
+
+if (arquivo && !formatosPermitidos.includes(extensao)) {
+    alert("Selecione um arquivo compatível.");
+    return;
+}
 
     publicando = true;
     btnPublicar.disabled = true;
