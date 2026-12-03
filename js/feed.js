@@ -472,10 +472,10 @@ function criarCardPublicacao(publicacao) {
             <div class="cabecalho-post">
                 <div class="autor-post">
                     ${fotoComLinkPerfil(
-                        autor,
-                        autor.fotoPerfil,
-                        "avatar-post"
-                    )}
+        autor,
+        autor.fotoPerfil,
+        "avatar-post"
+    )}
 
                     <div class="dados-autor">
                         <span class="nome-autor">
@@ -684,10 +684,10 @@ function criarComentario(comentario, publicacao) {
              data-comentario-id="${comentario.id}">
             <div class="header-comentario">
                 ${fotoComLinkPerfil(
-                    autor,
-                    autor.fotoPerfil,
-                    "avatar-comentario"
-                )}
+        autor,
+        autor.fotoPerfil,
+        "avatar-comentario"
+    )}
 
                 <div class="conteudo-comentario">
                     <div>
@@ -770,12 +770,12 @@ function criarComentario(comentario, publicacao) {
                                  id="respostas-${comentario.id}"
                                  hidden>
                                 ${respostas.map(resposta =>
-                                    criarResposta(
-                                        resposta,
-                                        comentario,
-                                        publicacao
-                                    )
-                                ).join("")}
+        criarResposta(
+            resposta,
+            comentario,
+            publicacao
+        )
+    ).join("")}
                             </div>
                         </div>
                     ` : ""}
@@ -798,10 +798,10 @@ function criarResposta(resposta, comentario, publicacao) {
         <div class="resposta" data-comentario-id="${resposta.id}">
             <div class="header-comentario">
                 ${fotoComLinkPerfil(
-                    autor,
-                    autor.fotoPerfil,
-                    "avatar-comentario"
-                )}
+        autor,
+        autor.fotoPerfil,
+        "avatar-comentario"
+    )}
 
                 <div class="conteudo-comentario">
                     <span class="nome-comentario">
@@ -878,6 +878,7 @@ function alternarRespostas(comentarioId, botao) {
 }
 
 
+
 async function criarPublicacao() {
     if (publicando || !btnPublicar || !texto) return;
 
@@ -885,22 +886,22 @@ async function criarPublicacao() {
     const arquivo = inputArquivo?.files?.[0];
 
     if (!textoValor && !arquivo) {
-        alert("Digite algo ou selecione uma imagem antes de publicar.");
+        alert("Digite algo ou selecione um arquivo antes de publicar.");
         return;
     }
 
     const extensao = arquivo?.name.split(".").pop().toLowerCase();
 
-const formatosPermitidos = [
-    "mp4", "webm", "ogg", "mov", "m4v", "avi",
-    "jpg", "jpeg", "png", "gif", "webp", "avif",
-    "pdf", "doc", "docx"
-];
+    const formatosPermitidos = [
+        "mp4", "webm", "ogg", "mov", "m4v", "avi",
+        "jpg", "jpeg", "png", "gif", "webp", "avif",
+        "pdf", "doc", "docx"
+    ];
 
-if (arquivo && !formatosPermitidos.includes(extensao)) {
-    alert("Selecione um arquivo compatível.");
-    return;
-}
+    if (arquivo && !formatosPermitidos.includes(extensao)) {
+        alert("Selecione um arquivo compatível.");
+        return;
+    }
 
     publicando = true;
     btnPublicar.disabled = true;
@@ -941,7 +942,7 @@ if (arquivo && !formatosPermitidos.includes(extensao)) {
                 );
             } catch (erro) {
                 throw new Error(
-                    `A publicação foi criada, mas não foi possível enviar a imagem: ${erro.message}`
+                    `A publicação foi criada, mas não foi possível enviar o arquivo: ${erro.message}`
                 );
             }
         }
@@ -960,15 +961,18 @@ if (arquivo && !formatosPermitidos.includes(extensao)) {
 
         await carregarPublicacoes();
         await atualizarNuvem();
+
     } catch (erro) {
         console.error("Erro ao publicar:", erro);
         alert(erro.message);
+
     } finally {
         publicando = false;
         btnPublicar.disabled = false;
         btnPublicar.textContent = "Publicar";
     }
 }
+
 
 async function alternarCurtida(publicacaoId) {
     const publicacao = publicacoes.find(
@@ -1683,6 +1687,7 @@ texto?.addEventListener("keydown", evento => {
     }
 });
 
+
 inputArquivo?.addEventListener("change", () => {
     const arquivo = inputArquivo.files?.[0];
 
@@ -1693,8 +1698,20 @@ inputArquivo?.addEventListener("change", () => {
         return;
     }
 
-    if (!arquivo.type.startsWith("image/")) {
-        alert("Selecione uma imagem válida.");
+    const extensao = arquivo.name.split(".").pop().toLowerCase();
+
+    const ehImagem =
+        arquivo.type.startsWith("image/") ||
+        ["jpg", "jpeg", "png", "gif", "webp", "avif"].includes(extensao);
+
+    const ehVideo =
+        arquivo.type.startsWith("video/") ||
+        ["mp4", "webm", "ogg", "mov", "m4v", "avi"].includes(extensao);
+
+    const outrosFormatos = ["pdf", "doc", "docx"];
+
+    if (!ehImagem && !ehVideo && !outrosFormatos.includes(extensao)) {
+        alert("Selecione um arquivo compatível.");
         inputArquivo.value = "";
         previewAnexo.innerHTML = "";
         return;
@@ -1704,7 +1721,12 @@ inputArquivo?.addEventListener("change", () => {
 
     previewAnexo.innerHTML = `
         <div class="preview-imagem">
-            <img src="${url}" alt="Prévia da imagem">
+            ${ehImagem
+            ? `<img src="${url}" alt="Prévia da imagem">`
+            : ehVideo
+                ? `<video src="${url}" controls></video>`
+                : `<span>${arquivo.name}</span>`
+        }
 
             <button type="button" id="removerImagem">
                 <i class="fa-solid fa-xmark"></i>
@@ -1712,25 +1734,22 @@ inputArquivo?.addEventListener("change", () => {
         </div>
     `;
 
-    const imagemPreview = previewAnexo.querySelector("img");
+    const remover = previewAnexo.querySelector("#removerImagem");
 
-    if (imagemPreview) {
-        imagemPreview.onload = () => {
-            URL.revokeObjectURL(url);
-        };
+    remover?.addEventListener("click", () => {
+        URL.revokeObjectURL(url);
+        inputArquivo.value = "";
+        previewAnexo.innerHTML = "";
+    });
 
-        imagemPreview.onerror = () => {
-            URL.revokeObjectURL(url);
-        };
+    if (ehImagem) {
+        const imagemPreview = previewAnexo.querySelector("img");
+
+        imagemPreview.onload = () => URL.revokeObjectURL(url);
+        imagemPreview.onerror = () => URL.revokeObjectURL(url);
     }
-
-    previewAnexo
-        .querySelector("#removerImagem")
-        ?.addEventListener("click", () => {
-            inputArquivo.value = "";
-            previewAnexo.innerHTML = "";
-        });
 });
+
 
 btnFiltros?.addEventListener("click", () => {
     filtrosPesquisa?.classList.toggle("aberto");
