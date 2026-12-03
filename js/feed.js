@@ -889,16 +889,15 @@ async function criarPublicacao() {
         return;
     }
 
-    if (
-    arquivo &&
-    !arquivo.type.startsWith("image/") &&
-    !arquivo.type.startsWith("video/") &&
-    ![
-        "application/pdf",
-        "application/msword",
-        "application/vnd.openxmlformats-officedocument.wordprocessingml.document"
-    ].includes(arquivo.type)
-) {
+    const extensao = arquivo?.name.split(".").pop().toLowerCase();
+
+const formatosPermitidos = [
+    "mp4", "webm", "ogg", "mov", "m4v", "avi",
+    "jpg", "jpeg", "png", "gif", "webp", "avif",
+    "pdf", "doc", "docx"
+];
+
+if (arquivo && !formatosPermitidos.includes(extensao)) {
     alert("Selecione um arquivo compatível.");
     return;
 }
