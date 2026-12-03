@@ -889,10 +889,19 @@ async function criarPublicacao() {
         return;
     }
 
-    if (arquivo && !arquivo.type.startsWith("image/")) {
-        alert("Selecione uma imagem válida.");
-        return;
-    }
+    if (
+    arquivo &&
+    !arquivo.type.startsWith("image/") &&
+    !arquivo.type.startsWith("video/") &&
+    ![
+        "application/pdf",
+        "application/msword",
+        "application/vnd.openxmlformats-officedocument.wordprocessingml.document"
+    ].includes(arquivo.type)
+) {
+    alert("Selecione um arquivo compatível.");
+    return;
+}
 
     publicando = true;
     btnPublicar.disabled = true;
